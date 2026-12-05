@@ -173,6 +173,13 @@ h2{font-family:var(--heading);font-weight:700;font-size:30px;line-height:36px;le
 
 /* github */
 #github{padding:64px 0}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.repo{display:block;border:1px solid var(--border);border-radius:8px;padding:18px 20px;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.repo:hover{border-color:#cbd5e1;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.repo .rn{display:flex;align-items:center;gap:8px;font-family:var(--heading);font-weight:700;font-size:15px}
+.repo p{font-size:14px;line-height:22px;margin-top:6px}
+.repo .rt{font-size:13px;color:var(--mfg);margin-top:8px}
+@media (max-width:767px){.repos{grid-template-columns:1fr}}
 .gh-box{margin-top:32px;border:1px solid var(--border);border-radius:8px;padding:24px;overflow-x:auto}
 .gh-box .cap{font-size:14px;margin-bottom:12px}
 .gh-box img{min-width:720px;width:100%}
@@ -465,9 +472,7 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <div class="sec-row"><h2>GitHub</h2></div>
     </div>
     <p class="intro rv">Every project on this page is on GitHub, with the SQL scripts, Power BI files, n8n workflows and app code.</p>
-    <div class="gh-box rv" id="ghBox">
-      <div class="cap"><b>My contributions</b> in the last year</div>
-      <img src="https://ghchart.rshah.org/3f8a79/shahwaiz000" alt="GitHub contribution chart" loading="lazy" onerror="document.getElementById('ghBox').style.display='none'">
+    <div class="repos rv"><a class="repo" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/muawin-bi</div><p>SQL pipeline and 7-page Power BI report for lending analytics.</p><div class="rt">PostgreSQL · Python · Power BI</div></a><a class="repo" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/paydesk</div><p>Driver payroll with salary emails, an AI assistant and Telegram cash confirmations.</p><div class="rt">n8n · FastAPI · React</div></a><a class="repo" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/codesk</div><p>Cash-on-delivery finance desk with AI receipt reading.</p><div class="rt">Python · FastAPI · React</div></a><a class="repo" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/invoice-autopilot</div><p>AI invoice reading, checks, approvals and weekly payment plans.</p><div class="rt">n8n · Gemini · Google Sheets</div></a></div>
     </div>
   </div>
 </section>
