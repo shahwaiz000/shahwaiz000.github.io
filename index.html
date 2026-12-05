@@ -3,173 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shahwaiz Bilal · Data Analyst &amp; Automation</title>
-<meta name="description" content="Shahwaiz Bilal, data analyst in Riyadh. SQL, Power BI and Python, plus business automation with n8n and AI.">
+<title>Shahwaiz Bilal | Data analyst and automation in Riyadh</title>
+<meta name="description" content="Shahwaiz Bilal, data analyst in Riyadh. SQL, Power BI and Python, plus finance automation with n8n and AI.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600;700&family=Fira+Mono:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#ffffff;--soft:#f6f7f5;--ink:#0f172a;--text:#334155;--muted:#64748b;--line:#e5e7eb;
-  --accent:#0f766e;--accent-soft:#e6f4f1;--warm:#b45309;
-  --serif:Bitter,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --fg:#020817;--dark:#0f172a;--muted:#f1f5f9;--border:#e2e8f0;--mfg:#64748b;--brand:#3f8a79;--surface:#f8f9fa;
+  --heading:Bitter,"Helvetica Neue",Helvetica,Arial,serif;--body:Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Fira Mono",ui-monospace,Consolas,monospace;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--body);font-size:16px;line-height:24px;color:var(--fg);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
 a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+ul{list-style:none}
+.container{max-width:924px;margin:0 auto;padding:0 16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 16px;border-radius:5px;border:1px solid transparent;font-family:var(--heading);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer;transition:all .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn-dark{background:var(--dark);color:#f8fafc}
+.btn-dark:hover{background:#1e293b}
+.btn-muted{background:var(--muted);color:var(--dark)}
+.btn-muted:hover{background:#e2e8f0}
+.btn-lg{height:40px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.scrolled{border-bottom-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
-.mark{width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center}
-.mark svg{width:20px;height:20px}
-.links{display:flex;align-items:center;gap:22px}
-.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
-.links a:hover,.links a.on{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--ink);transition:transform .15s,background .2s,color .2s;cursor:pointer;font-family:var(--sans)}
-.btn.dark{background:var(--ink);color:#fff}
-.btn.dark:hover{background:#1e293b;transform:translateY(-1px)}
-.btn.light{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn.light:hover{border-color:var(--ink);transform:translateY(-1px)}
-.links .btn{padding:8px 14px;font-size:13px;text-transform:none;letter-spacing:0;color:#fff}
-.menu-btn{display:none;background:none;border:0;font-size:24px;cursor:pointer;color:var(--ink)}
+nav{position:fixed;inset:0 0 auto 0;z-index:40;height:64px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+nav .container{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:block;width:30px;height:30px}
+.nav-links{display:flex;align-items:center}
+.nav-links a.link{display:inline-flex;align-items:center;height:40px;padding:0 10px;border-radius:5px;font-size:14px;font-weight:300;letter-spacing:.7px;text-transform:uppercase;text-decoration:none;transition:background .15s}
+.nav-links a.link:hover{background:var(--muted)}
+.nav-links .btn{height:40px;margin-left:2px}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+.burger span{display:block;width:20px;height:1.5px;background:var(--fg);margin:5px auto}
+
+/* code tags */
+code.tag{display:inline-flex;align-items:center;width:fit-content;background:var(--muted);color:var(--brand);font-family:var(--mono);font-size:14px;font-weight:400;padding:2px 8px;border-radius:3px;min-height:24px;line-height:20px}
+code.tag.typing::after{content:"|";margin-left:1px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 
 /* hero */
-.hero{position:relative;min-height:calc(100vh - 64px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:60px 0 80px}
-#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero .inner{position:relative;z-index:1;max-width:760px;padding:0 24px}
-.namebadge{display:flex;align-items:center;justify-content:center;gap:16px;font-size:15px;letter-spacing:.32em;color:var(--ink);margin-bottom:34px}
-.namebadge .mark{width:52px;height:52px}
-.namebadge .mark svg{width:30px;height:30px}
-.tag{display:inline-block;font-family:var(--mono);font-size:13px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:5px;min-height:24px}
-.tag::after{content:"|";animation:blink 1s steps(1) infinite;margin-left:1px}
-.tag.done::after{content:""}
-@keyframes blink{50%{opacity:0}}
-h1{font-family:var(--serif);font-weight:800;color:var(--ink);font-size:clamp(36px,6vw,64px);line-height:1.08;margin:14px 0 20px;letter-spacing:-.01em}
-.hero p.lead{font-size:18px;color:var(--text);max-width:600px;margin:0 auto 30px}
-.hero p.lead b{color:var(--ink)}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--muted)}
-.stats b{display:block;font-family:var(--serif);font-size:26px;color:var(--ink);line-height:1.2}
-.chev{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:1;color:var(--ink);animation:bob 2s ease-in-out infinite;text-decoration:none}
-@keyframes bob{50%{transform:translate(-50%,6px)}}
+header.hero{position:relative;display:flex;align-items:center;justify-content:center;min-height:760px;overflow:hidden;background:#fff;padding:128px 16px 96px;text-align:center}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;max-width:960px;margin:0 auto;pointer-events:none}
+.hero-inner a,.hero-inner button{pointer-events:auto}
+.name-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-size:22px;line-height:33px;letter-spacing:2px}
+.name-row .l{text-align:right}.name-row .r{text-align:left}
+.name-row svg{width:46px;height:46px;display:block}
+hr.short{width:100px;height:1px;border:none;background:#333;margin:16px auto}
+.h1-wrap{position:relative;display:inline-block;margin-top:24px}
+.h1-wrap code.tag{position:absolute;top:-24px;left:0;transform:translateX(-33%);font-size:16px}
+h1{font-family:var(--heading);font-weight:700;font-size:60px;line-height:75px}
+.hero p.sub{max-width:520px;margin:16px auto 24px;line-height:28px}
+.hero p.sub a{text-underline-offset:2px}
+.hero-btns{display:flex;gap:8px;justify-content:center}
+.socials{display:flex;gap:32px;justify-content:center;margin-top:32px}
+.socials a{display:flex;align-items:center;gap:8px;color:var(--mfg);text-decoration:none;transition:color .15s}
+.socials a:hover{color:var(--fg)}
+.socials svg{width:18px;height:18px}
+.sliders{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;width:100px;z-index:2}
+.particle-slider{-webkit-appearance:none;appearance:none;cursor:pointer;background:transparent;width:100%;height:12px}
+.particle-slider::-webkit-slider-runnable-track{background:var(--fg);height:2px}
+.particle-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;background:var(--fg);border-radius:50%;width:10px;height:10px;margin-top:-4px}
+.particle-slider::-moz-range-track{background:var(--fg);height:2px}
+.particle-slider::-moz-range-thumb{background:var(--fg);border:0;border-radius:50%;width:10px;height:10px}
+.chevron{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);color:var(--fg);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 
 /* sections */
 section{padding:96px 0}
-section.alt{background:var(--soft)}
-h2{font-family:var(--serif);font-weight:800;color:var(--ink);font-size:clamp(28px,4vw,40px);line-height:1.15;margin:12px 0 10px}
-.sub{max-width:640px;color:var(--text);margin:0 0 36px}
-.rule{height:1px;background:var(--line);margin:18px 0 30px}
+section.surface{background:var(--surface)}
+.sec-head{position:relative;margin-top:16px}
+.sec-head code.tag{position:absolute;top:-36px;left:0}
+.sec-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-bottom:12px}
+h2{font-family:var(--heading);font-weight:700;font-size:30px;line-height:36px;letter-spacing:.75px}
+.intro{margin-top:16px;max-width:768px;font-size:17px;line-height:1.625}
+.intro b{font-weight:700}
 
 /* services accordion */
-.svc{border-top:1px solid var(--line)}
-.svc details{border-bottom:1px solid var(--line)}
-.svc summary{list-style:none;display:flex;align-items:center;gap:18px;padding:18px 4px;cursor:pointer}
-.svc summary::-webkit-details-marker{display:none}
-.svc .n{font-family:var(--mono);font-size:13px;color:var(--accent);width:24px}
-.svc .t{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink);flex:1}
-.svc .more{font-size:13px;color:var(--text);background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:6px;white-space:nowrap}
-.svc details[open] .more{background:var(--ink);color:#fff;border-color:var(--ink)}
-.svc .body{padding:0 4px 22px 46px;max-width:760px}
-.svc .body p{margin:0 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
-.band{margin-top:40px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.band p{margin:0;max-width:640px}
-.band b{color:var(--ink)}
+.acc{margin-top:32px}
+.acc-item{border-bottom:1px solid var(--border)}
+.acc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;background:none;border:0;cursor:pointer;text-align:left;color:var(--fg)}
+.acc-btn .t{display:flex;align-items:baseline;gap:16px}
+.acc-btn .n{font-family:var(--mono);font-size:14px;color:var(--brand)}
+.acc-btn .h{font-family:var(--heading);font-size:18px;line-height:28px;font-weight:700}
+.acc-btn .rm{font-family:var(--heading);font-size:12.8px;font-weight:500;color:var(--dark);padding:2px 8px;border-radius:4px;opacity:0;transition:opacity .2s,background .2s}
+.acc-item:hover .rm,.acc-item.open .rm{opacity:1}
+.acc-item.open .rm{background:var(--muted)}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body>div{overflow:hidden}
+.acc-in{padding:0 0 28px 38px}
+.acc-in>p{max-width:640px;line-height:28px}
+.pill{display:inline-block;margin:14px 0 18px;padding:2px 12px;border:1px solid var(--border);border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--mfg)}
+.example{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;border-top:1px solid var(--border);padding-top:16px}
+.example .img{border:1px solid var(--border);overflow:hidden;background:#fff}
+.example img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;transition:transform .3s}
+.example a:hover img{transform:scale(1.02)}
+.example h4{font-family:var(--heading);font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px}
+.example h4 a{text-decoration:none}
+.example h4 a:hover{text-decoration:underline}
+.example p{margin-top:6px;font-size:14px;line-height:22px;color:var(--mfg)}
+.cta-band{margin-top:56px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cta-band p{font-size:15px;line-height:24px;max-width:600px}
 
-/* projects */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.filters button{font-family:var(--sans);font-size:13.5px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;transition:all .2s}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,opacity .3s}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,23,42,.09)}
-.card.hide{display:none}
-.card .img{aspect-ratio:16/10;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line);cursor:zoom-in}
-.card .img img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
-.card:hover .img img{transform:scale(1.04)}
-.card .c{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
-.card .kind{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:6px}
-.card h3{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:21px;margin:0 0 8px;line-height:1.25}
-.card p{margin:0 0 14px;font-size:15px}
-.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.card .go{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
-.card .go:hover{color:var(--accent);border-color:var(--accent)}
+/* results (real numbers, no quotes) */
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.results div{border-left:1px solid var(--brand);padding-left:24px}
+.results p{line-height:28px}
+.results p+p{margin-top:12px}
+.results .src{font-size:14px;color:var(--mfg)}
+.results b{font-weight:700}
 
-/* featured */
-.feature{margin-top:56px;border:1px solid var(--line);border-radius:16px;padding:32px;background:#fff}
-.feature .head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:22px}
-.feature h3{font-family:var(--serif);font-size:26px;color:var(--ink);margin:6px 0 0}
-.pst{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
-.pst div{background:var(--soft);border-radius:10px;padding:16px 18px}
-.pst .l{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:4px}
-.pst p{margin:0;font-size:15px}
-.wfstats{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 18px;font-size:13.5px;color:var(--muted)}
-.wfstats b{font-family:var(--serif);font-size:22px;color:var(--ink);display:block;line-height:1.2}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button{font-family:var(--sans);font-size:13px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--text)}
-.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.canvas{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff;padding:10px}
-.canvas img{min-width:900px;width:100%;transition:opacity .25s}
-.note{font-size:13px;color:var(--muted);margin-top:8px}
-.duo{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin:24px 0}
-.duo img{border:1px solid var(--line);border-radius:10px;cursor:zoom-in}
+/* project cards (2 col) */
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;margin-top:40px}
+.card2{text-decoration:none;display:flex;flex-direction:column}
+.card2 .img{border:1px solid var(--border);overflow:hidden;background:#fff}
+.card2 img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.card2:hover img{transform:scale(1.02)}
+.card2 h3{font-family:var(--heading);font-weight:700;font-size:20px;line-height:28px;margin-top:12px}
+.card2 p{color:var(--mfg);margin-top:2px;line-height:24px}
+
+/* poster */
+#poster{position:relative;height:420px;padding:0;display:flex;align-items:center;justify-content:center;text-align:center;background-image:url("img/wf-03-telegram-bot.svg");background-size:cover;background-position:center;background-attachment:fixed}
+#poster::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.72)}
+#poster .in{position:relative;padding:0 16px}
+#poster h2{font-size:36px;line-height:44px}
+#poster p{margin:12px auto 24px;max-width:620px;font-size:17px;line-height:28px}
 
 /* story */
-.story{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
-.portrait{aspect-ratio:4/5;border-radius:14px;background:linear-gradient(160deg,var(--accent-soft),#fff);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-.portrait span{font-family:var(--serif);font-weight:800;font-size:84px;color:var(--ink);opacity:.9}
-.portrait svg{position:absolute;bottom:0;left:0;width:100%;height:46%;opacity:.55}
-.story p{margin:0 0 16px;font-size:16.5px}
-.story b{color:var(--ink)}
+.story{display:grid;grid-template-columns:255px 1fr;gap:40px;margin-top:40px;align-items:start}
+.story img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:center 30%}
+.story p{line-height:28px}
+.story p+p{margin-top:16px}
+.story .btn{margin-top:24px}
+.story a{text-underline-offset:2px}
 
-/* timeline */
-.tl{border-left:2px solid var(--line);margin-left:6px}
-.tl .row{position:relative;padding:0 0 30px 28px}
-.tl .row::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-.tl .when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.tl h4{font-family:var(--serif);font-size:19px;color:var(--ink);margin:2px 0 6px}
-.tl p{margin:0 0 10px;max-width:720px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
-.cols h4{font-family:var(--serif);font-size:18px;color:var(--ink);margin:0 0 10px}
-.cols ul{margin:0;padding-left:18px}
-.gh{margin-top:40px;border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
-.gh img{width:100%;min-width:640px}
-.gh .scroll{overflow-x:auto}
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 28px}
+.filters button{height:28px;padding:0 10px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--fg);font-family:var(--heading);font-size:12.8px;font-weight:500;cursor:pointer;transition:all .15s}
+.filters button:hover{background:var(--muted)}
+.filters button.on{background:var(--dark);border-color:var(--dark);color:#f8fafc}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 24px}
+.ptile{display:flex;flex-direction:column;cursor:zoom-in}
+.ptile .img{overflow:hidden;border:1px solid var(--border);background:#fff}
+.ptile img{width:100%;aspect-ratio:380/445;object-fit:cover;object-position:left top;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.ptile:hover img{transform:scale(1.03)}
+.ptile.hide{display:none}
+.ptile.fade{animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* experience / education */
+#latest{padding:64px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two .sec-head{margin-top:40px}
+.list{margin-top:8px}
+.list li{padding:16px 0;border-bottom:1px solid var(--border)}
+.list .meta{font-size:13px;line-height:20px;color:var(--mfg)}
+.list .t{font-family:var(--heading);font-size:16px;font-weight:700;line-height:24px}
+.list .d{font-size:14px;line-height:22px;margin-top:4px;color:#334155}
+.more-link{font-size:14px;color:var(--mfg);text-decoration:none}
+.more-link:hover{color:var(--fg)}
+.two .btn{margin-top:24px}
+
+/* github */
+#github{padding:64px 0}
+.gh-box{margin-top:32px;border:1px solid var(--border);border-radius:8px;padding:24px;overflow-x:auto}
+.gh-box .cap{font-size:14px;margin-bottom:12px}
+.gh-box img{min-width:720px;width:100%}
 
 /* contact */
-.contact{text-align:center}
-.contact h2{font-size:clamp(30px,4.6vw,46px)}
-.contact .sub{margin:0 auto 28px}
-.contact .cta{margin-bottom:26px}
-.small{font-size:13.5px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#contact{padding:112px 0;text-align:center}
+#contact .in{max-width:672px;margin:0 auto;padding:0 16px;position:relative}
+#contact code.tag{margin-bottom:12px}
+#contact h2{font-size:36px;line-height:44px}
+#contact p{margin:12px auto 28px;line-height:28px}
+#contact p a{text-underline-offset:2px}
+#contact .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-height:20px;color:var(--mfg);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
-/* zoom */
-#zoom{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
-#zoom img{max-width:96vw;max-height:92vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+/* lightbox */
+#zoom{position:fixed;inset:0;z-index:60;background:rgba(2,8,23,.85);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#zoom.on{display:flex;animation:fadeIn .2s ease}
+#zoom img{max-width:95vw;max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 
+@media (max-width:1023px){.pgrid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:860px){
-  .links{position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:18px;border-bottom:1px solid var(--line);display:none}
-  .links.open{display:flex}
-  .menu-btn{display:block}
-  .grid,.pst,.duo,.cols{grid-template-columns:1fr}
+  .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--border);padding:8px 16px 16px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links .btn{margin:8px 0 0}
+  .burger{display:block}
+}
+@media (max-width:767px){
+  h1{font-size:40px;line-height:50px}
+  .name-row{font-size:18px}
+  .h1-wrap code.tag{top:-20px;transform:none;font-size:14px}
+  .results,.cards2,.two,.example{grid-template-columns:1fr}
   .story{grid-template-columns:1fr}
-  .portrait{max-width:220px}
-  section{padding:72px 0}
-  .feature{padding:22px}
-  .svc .body{padding-left:4px}
+  .story img{max-width:255px}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .cta-band{flex-direction:column;align-items:flex-start}
+  .acc-in{padding-left:0}
+  .acc-btn .rm{opacity:1}
+  #poster{background-attachment:scroll}
+  .socials{gap:20px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -179,373 +224,383 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<nav id="nav">
-  <div class="wrap">
+<nav>
+  <div class="container">
     <a class="logo" href="#top" aria-label="Shahwaiz Bilal, home">
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 7-8"/><circle cx="19" cy="7" r="1.4" fill="#0f766e" stroke="none"/></svg></span>
-      Shahwaiz Bilal
+      <svg viewBox="0 0 30 30" fill="none" stroke="#020817" stroke-width="1"><circle cx="15" cy="15" r="14.2"/><path d="M9 20v-3M13 20v-6M17 20v-4M21 20v-9" stroke-linecap="round" stroke-width="1.4"/></svg>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-    <div class="links" id="links">
-      <a href="#services">Services</a>
-      <a href="#work">Projects</a>
-      <a href="#story">Story</a>
-      <a href="#experience">Experience</a>
-      <a class="btn dark" href="#contact">Contact</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#projects">Projects</a>
+      <a class="link" href="#about">Story</a>
+      <a class="link" href="#portfolio">Portfolio</a>
+      <a class="link" href="#latest">Experience</a>
+      <a class="btn btn-dark" href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="inner">
-    <div class="namebadge rv">
-      <span>SHAHWAIZ</span>
-      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 7-8"/><circle cx="19" cy="7" r="1.4" fill="#0f766e" stroke="none"/></svg></span>
-      <span>BILAL</span>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="name-row">
+      <span class="l">SHAHWAIZ</span>
+      <svg viewBox="0 0 46 46" fill="none" stroke="#020817" stroke-width="1"><circle cx="23" cy="23" r="22.3"/><path d="M14 30v-4M19.5 30v-9M25 30v-6M30.5 30v-13" stroke-linecap="round" stroke-width="1.6"/><path d="M11 33.5h24" stroke-width="1"/></svg>
+      <span class="r">BILAL</span>
     </div>
-    <span class="tag type" data-text="Hello"></span>
-    <h1 class="rv">I turn data into answers, and repeated work into automations.</h1>
-    <p class="lead rv">I'm a data analyst in Riyadh. I build <b>SQL</b> pipelines and <b>Power BI</b> dashboards, and I automate office work with <b>n8n</b> and <b>AI</b>, so teams spend their time on decisions instead of copy-paste.</p>
-    <div class="cta rv">
-      <a class="btn dark" href="#work">See my work</a>
-      <a class="btn light" href="#contact">Get in touch</a>
+    <hr class="short">
+    <div class="h1-wrap">
+      <code class="tag type" data-text="Hello"></code>
+      <h1>I'm a data analyst.</h1>
     </div>
-    <div class="stats rv">
-      <div><b data-count="4">0</b>public projects</div>
-      <div><b data-count="43">0</b>SQL business questions</div>
-      <div><b data-count="57">0</b>automated steps</div>
-      <div><b data-count="68" data-suffix="s">0</b>for 50 salary emails</div>
+    <p class="sub">I turn raw business data into <b>SQL</b> pipelines and <b>Power BI</b> dashboards, and automate repeated finance work with <b>n8n</b> and AI. Builder of <a href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">Muawin BI</a>, <a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a> and <a href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener">CODesk</a>, based in Riyadh.</p>
+    <div class="hero-btns">
+      <a class="btn btn-dark" href="#contact">Start a project</a>
+      <a class="btn btn-muted" href="#projects">See my work</a>
     </div>
+    <ul class="socials">
+      <li><a href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+      <li><a href="mailto:shahwaizsulehri098@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a></li>
+      <li><a href="https://github.com/shahwaiz000" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>GitHub</a></li>
+      <li><a href="Shahwaiz-Bilal-CV.pdf" target="_blank" rel="noopener" aria-label="CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6m-3-3 3 3 3-3"/></svg>CV</a></li>
+    </ul>
   </div>
-  <a class="chev" href="#services" aria-label="Scroll down"><svg width="34" height="18" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l15 13L32 2"/></svg></a>
+  <div class="sliders">
+    <input aria-label="Particle speed" type="range" min="0" max="12" step="0.5" value="2" class="particle-slider" id="sSpeed">
+    <input aria-label="Particle number" type="range" min="10" max="300" step="10" value="80" class="particle-slider" id="sNum">
+    <input aria-label="Particle size" type="range" min="1" max="20" step="1" value="5" class="particle-slider" id="sSize">
+  </div>
+  <a class="chevron" href="#services" aria-label="Scroll down"><svg width="46" height="16" viewBox="0 0 46 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1.5 23 14 45 1.5"/></svg></a>
 </header>
 
 <section id="services">
-  <div class="wrap">
-    <span class="tag type" data-text="what I do"></span>
-    <h2 class="rv">From messy data to clear answers</h2>
-    <p class="sub rv">Two skills that work well together: analysing data to find what matters, and automating the steps around it so the work runs by itself.</p>
-    <div class="svc rv">
-      <details open>
-        <summary><span class="n">01</span><span class="t">Power BI dashboards</span><span class="more">Read more</span></summary>
-        <div class="body"><p>Dashboards a manager can read in one look: the main numbers against last year, trends by month, and filters for city, product or partner. Built on a proper star schema with DAX measures, so every number agrees across pages.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data modelling</span></div></div>
-      </details>
-      <details>
-        <summary><span class="n">02</span><span class="t">SQL analysis and data cleaning</span><span class="more">Read more</span></summary>
-        <div class="body"><p>Turning raw tables into answers: finding duplicates and wrong amounts, keeping a log of every fix, and writing the queries behind KPIs like growth, on-time payment rate and portfolio at risk.</p><div class="chips"><span>PostgreSQL</span><span>SQL</span><span>Python (pandas)</span><span>Excel</span></div></div>
-      </details>
-      <details>
-        <summary><span class="n">03</span><span class="t">Workflow automation</span><span class="more">Read more</span></summary>
-        <div class="body"><p>Emails, reports and reminders that send themselves at the right time to the right people. Built with n8n or Power Automate and connected to Gmail, Google Sheets, Telegram and company systems.</p><div class="chips"><span>n8n</span><span>Power Automate</span><span>Webhooks</span><span>REST APIs</span></div></div>
-      </details>
-      <details>
-        <summary><span class="n">04</span><span class="t">AI assistants for staff</span><span class="more">Read more</span></summary>
-        <div class="body"><p>Chat assistants on Telegram that answer questions from the company's own data, in English and Arabic, and only show each person their own information.</p><div class="chips"><span>Gemini</span><span>Telegram bots</span><span>n8n</span></div></div>
-      </details>
-      <details>
-        <summary><span class="n">05</span><span class="t">AI document reading</span><span class="more">Read more</span></summary>
-        <div class="body"><p>Invoices, card machine receipts and bank deposit slips read by AI, then checked with plain rules (VAT at 15%, totals that add up, no duplicates) before anything is saved.</p><div class="chips"><span>Gemini</span><span>Ollama</span><span>Python</span></div></div>
-      </details>
+  <div class="container">
+    <div class="sec-head rv">
+      <code class="tag type" data-text="services"></code>
+      <div class="sec-row"><h2>How I can help</h2></div>
     </div>
-    <div class="band rv">
-      <p><b>Have a report that takes hours, or a task your team repeats every day?</b> Tell me about it. There is usually a faster way.</p>
-      <a class="btn dark" href="#contact">Contact me</a>
+    <p class="intro rv">I turn <b>messy business data into clear answers</b>: clean SQL tables, Power BI dashboards a manager reads in one look, and automations that remove the copy-paste work around them. Built for finance and operations teams.</p>
+
+    <div class="acc rv" id="acc">
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">01</span><span class="h">Power BI dashboards</span></span><span class="rm">Read more</span></button>
+        <div class="acc-body"><div><div class="acc-in">
+          <p>Reports that show the main numbers against last year, trends by month, and filters for city, product or partner. Built on a star schema with DAX measures, so every page agrees.</p>
+          <span class="pill">Example of my work</span>
+          <div class="example">
+            <a class="img" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><img src="img/muawin-overview.jpg" alt="Muawin BI overview page" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">Muawin BI Project</a> <span aria-hidden="true">↗</span></h4><p>A 7-page Power BI report for a B2B buy-now-pay-later lender: growth, collections, credit risk and finance, with year-on-year KPIs.</p></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">02</span><span class="h">SQL analysis and data cleaning</span></span><span class="rm">Read more</span></button>
+        <div class="acc-body"><div><div class="acc-in">
+          <p>Raw tables turned into a clean model: duplicates and wrong amounts fixed, every fix logged, and the SQL written for KPIs like growth, on-time payment rate and portfolio at risk.</p>
+          <span class="pill">Example of my work</span>
+          <div class="example">
+            <a class="img" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><img src="img/muawin-model.jpg" alt="Muawin BI star schema data model" loading="lazy" style="object-fit:contain;background:#fff"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/muawin-bi/tree/main/sql" target="_blank" rel="noopener">Muawin BI, SQL layer</a> <span aria-hidden="true">↗</span></h4><p>PostgreSQL pipeline from raw to clean to a star schema with 5 dimensions and 8 facts, plus 43 business questions answered in SQL.</p></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">03</span><span class="h">Finance workflow automation</span></span><span class="rm">Read more</span></button>
+        <div class="acc-body"><div><div class="acc-in">
+          <p>Emails, reports and confirmations that send themselves at the right time to the right people, built with n8n and connected to Gmail, Google Sheets and Telegram.</p>
+          <span class="pill">Example of my work</span>
+          <div class="example">
+            <a class="img" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><img src="img/paydesk-emails.jpg" alt="PayDesk: 50 station salary emails sent" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a> <span aria-hidden="true">↗</span></h4><p>Salary emails to 50 stations in 68 seconds, a job that took 2 to 3 hours by hand.</p></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">04</span><span class="h">AI assistants for staff</span></span><span class="rm">Read more</span></button>
+        <div class="acc-body"><div><div class="acc-in">
+          <p>Telegram assistants that answer staff questions from the company's own data, in English and Arabic, and only show each person their own information.</p>
+          <span class="pill">Example of my work</span>
+          <div class="example">
+            <a class="img" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><img src="img/paydesk-questions.jpg" alt="PayDesk driver questions answered by AI" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk AI salary bot</a> <span aria-hidden="true">↗</span></h4><p>Drivers ask "why was my salary cut?" and get the exact breakdown in seconds, instead of calling the finance team.</p></div>
+          </div>
+        </div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">05</span><span class="h">AI document reading</span></span><span class="rm">Read more</span></button>
+        <div class="acc-body"><div><div class="acc-in">
+          <p>Invoices, card machine receipts and bank deposit slips read by AI, then checked with plain rules (VAT, totals, duplicates) before anything is saved.</p>
+          <span class="pill">Example of my work</span>
+          <div class="example">
+            <a class="img" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><img src="img/codesk-receipts.jpg" alt="CODesk card receipts read by AI" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener">CODesk</a> <span aria-hidden="true">↗</span></h4><p>Reads deposit slips and card receipts with a local AI model and matches them to each driver's cash, with 135 automated tests.</p></div>
+          </div>
+        </div></div></div>
+      </div>
+    </div>
+
+    <div class="cta-band rv">
+      <p><b>Have a report that takes hours, or a task your team repeats every day?</b> Tell me about it, there is usually a faster way.</p>
+      <a class="btn btn-dark" href="#contact">Let's talk</a>
     </div>
   </div>
 </section>
 
-<section id="work" class="alt">
-  <div class="wrap">
-    <span class="tag type" data-text="projects"></span>
-    <h2 class="rv">Things I've built</h2>
-    <p class="sub rv">Each project solves a real finance or operations problem. All data shown is demo or simulated data.</p>
-    <div class="filters rv" id="filters">
-      <button class="on" data-f="all">All</button>
-      <button data-f="data">Data analysis</button>
-      <button data-f="auto">Automation</button>
-      <button data-f="ai">AI</button>
-    </div>
-    <div class="grid">
-      <article class="card rv" data-cat="data">
-        <div class="img"><img src="img/muawin-card.jpg" alt="Muawin BI Project, Power BI overview page" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// data analysis</div>
-          <h3>Muawin BI Project</h3>
-          <p>Lending analytics for a B2B buy-now-pay-later business: a PostgreSQL pipeline (raw → clean → star schema), 43 business questions in SQL, and a 7-page Power BI report covering growth, collections, credit risk and finance.</p>
-          <div class="foot"><div class="chips"><span>PostgreSQL</span><span>Python</span><span>Power BI</span><span>DAX</span></div><a class="go" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-      <article class="card rv" data-cat="auto ai">
-        <div class="img"><img src="img/paydesk-dashboard.jpg" alt="PayDesk dashboard with the AI salary assistant" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// automation · AI</div>
-          <h3>PayDesk</h3>
-          <p>Driver payroll that runs itself: 50 station salary emails in 68 seconds, an AI assistant on Telegram that explains every deduction, and cash payments confirmed by the driver instead of paper signatures.</p>
-          <div class="foot"><div class="chips"><span>n8n</span><span>Gemini</span><span>Telegram</span><span>FastAPI</span><span>React</span></div><a class="go" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-      <article class="card rv" data-cat="data ai">
-        <div class="img"><img src="img/codesk-overview.jpg" alt="CODesk overview of station cash and deposits" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// data · AI</div>
-          <h3>CODesk</h3>
-          <p>A finance desk for cash-on-delivery: checks driver cash and card payments against the system, follows each day's cash to the bank, and reads deposit slips and card receipts with AI. 135 automated tests.</p>
-          <div class="foot"><div class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>Ollama</span></div><a class="go" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-      <article class="card rv" data-cat="auto ai">
-        <div class="img"><img src="img/invoice-dashboard.jpg" alt="Invoice Autopilot accounts payable dashboard" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// automation · AI</div>
-          <h3>Invoice &amp; Payment Autopilot</h3>
-          <p>Accounts payable on autopilot: AI reads supplier invoices from email, checks VAT, duplicates, the ZATCA QR code and PO number, routes approvals by amount, and builds the weekly payment plan.</p>
-          <div class="foot"><div class="chips"><span>n8n</span><span>Gemini</span><span>Gmail</span><span>Google Sheets</span></div><a class="go" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-      <article class="card rv" data-cat="auto">
-        <div class="img"><img src="img/autoflow-builder.jpg" alt="AutoFlow Studio workflow builder" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// automation</div>
-          <h3>AutoFlow Studio</h3>
-          <p>A workflow automation app where you build flows with drag-and-drop boxes (load a file, check the data, make a report) and see every run in a log.</p>
-          <div class="foot"><div class="chips"><span>React</span><span>FastAPI</span><span>SQLite</span></div><a class="go" href="#contact">Ask for a demo</a></div>
-        </div>
-      </article>
-      <article class="card rv" data-cat="data">
-        <div class="img"><img src="img/muawin-credit.jpg" alt="Muawin BI credit risk page with PAR30 by month" loading="lazy"></div>
-        <div class="c">
-          <div class="kind">// data analysis</div>
-          <h3>Credit risk, explained</h3>
-          <p>From the Muawin BI report: PAR30 at each month-end from a snapshot table, losses by risk grade (0.08% for A up to 2.38% for D), and the riskiest sectors and products.</p>
-          <div class="foot"><div class="chips"><span>SQL</span><span>Power BI</span></div><a class="go" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">GitHub ↗</a></div>
-        </div>
-      </article>
-    </div>
-
-    <div class="feature rv" id="paydesk">
-      <div class="head">
-        <div><span class="tag done">featured</span><h3>Inside PayDesk: how the automations work</h3></div>
-        <a class="btn dark" href="https://www.linkedin.com/feed/update/urn:li:activity:7528065808594341888/" target="_blank" rel="noopener">▶ Watch the demo</a>
-      </div>
-      <div class="pst">
-        <div><div class="l">the problem</div><p>Salary emails to 50 stations took <b>2–3 hours</b> by hand, and drivers kept asking <b>"Why was my salary cut?"</b></p></div>
-        <div><div class="l">what I built</div><p>Four n8n workflows that send the emails, explain each salary with AI, and confirm cash payments on Telegram.</p></div>
-        <div><div class="l">the result</div><p><b>50 emails in 68 seconds.</b> Drivers get answers in seconds, and paper signature sheets are gone.</p></div>
-      </div>
-      <div class="duo">
-        <img src="img/paydesk-emails.jpg" alt="50 of 50 station salary emails sent in 68 seconds" loading="lazy">
-        <img src="img/paydesk-phone.jpg" alt="Telegram chat with the AI salary assistant" loading="lazy" style="max-height:420px;object-fit:contain;justify-self:center">
-      </div>
-      <div class="wfstats">
-        <div><b data-count="4">0</b>n8n workflows</div>
-        <div><b data-count="57">0</b>automated steps</div>
-        <div><b data-count="53">0</b>connections</div>
-        <div><b data-count="5">0</b>apps connected</div>
-      </div>
-      <div class="tabs" id="tabs">
-        <button class="on" data-wf="wf-01-station-emails">1 · Salary emails</button>
-        <button data-wf="wf-02-telegram-salary-messages">2 · Salary messages</button>
-        <button data-wf="wf-03-telegram-bot">3 · AI salary bot</button>
-        <button data-wf="wf-04-cash-received">4 · Cash confirmations</button>
-      </div>
-      <div class="canvas"><img id="wfimg" src="img/wf-01-station-emails.svg" alt="PayDesk n8n workflow diagram"></div>
-      <div class="note">Each box is one step the computer does by itself. Scroll sideways to follow a flow from start to end.</div>
+<section id="results" class="surface">
+  <div class="container">
+    <div class="results">
+      <div class="rv"><p><b>2–3 hours → 68 seconds.</b> Salary emails to 50 stations now go out automatically, each with the right file and amount.</p><p class="src">PayDesk · n8n, Gmail</p></div>
+      <div class="rv"><p><b>43 business questions in SQL.</b> Growth, collections, credit risk and finance, from one clean star schema feeding a 7-page Power BI report.</p><p class="src">Muawin BI · PostgreSQL, Power BI</p></div>
+      <div class="rv"><p><b>Every invoice checked before it is paid.</b> AI reads supplier invoices from email, then VAT, duplicates, QR code and PO number are checked by rules.</p><p class="src">Invoice Autopilot · n8n, Gemini</p></div>
     </div>
   </div>
 </section>
 
-<section id="story">
-  <div class="wrap">
-    <span class="tag type" data-text="my story"></span>
-    <h2 class="rv">How I got here</h2>
-    <div class="rule"></div>
+<section id="projects">
+  <div class="container">
+    <div class="sec-head rv">
+      <code class="tag type" data-text="projects"></code>
+      <div class="sec-row"><h2>Projects I've built</h2></div>
+    </div>
+    <p class="intro rv">Each one solves a real finance or operations problem. The code is on GitHub, and all data shown is demo or simulated.</p>
+    <div class="cards2">
+      <a class="card2 rv" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><div class="img"><img src="img/muawin-card.jpg" alt="Muawin BI Power BI report" loading="lazy"></div><h3>Muawin BI Project</h3><p>SQL pipeline and 7-page Power BI report for a B2B lending business.</p></a>
+      <a class="card2 rv" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><div class="img"><img src="img/paydesk-dashboard.jpg" alt="PayDesk dashboard" loading="lazy"></div><h3>PayDesk</h3><p>Driver payroll that runs itself, with an AI salary assistant on Telegram.</p></a>
+      <a class="card2 rv" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><div class="img"><img src="img/codesk-overview.jpg" alt="CODesk overview" loading="lazy"></div><h3>CODesk</h3><p>Cash-on-delivery finance desk: reconciles cash, card and bank deposits.</p></a>
+      <a class="card2 rv" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><div class="img"><img src="img/invoice-dashboard.jpg" alt="Invoice Autopilot dashboard" loading="lazy"></div><h3>Invoice &amp; Payment Autopilot</h3><p>AI reads supplier invoices, checks them and plans the weekly payments.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="poster">
+  <div class="in rv">
+    <h2>The PayDesk Automation</h2>
+    <p>Four n8n workflows, 57 automated steps and 5 connected apps that run a whole driver payroll cycle. See it working in the demo video.</p>
+    <a class="btn btn-dark" href="https://www.linkedin.com/feed/update/urn:li:activity:7528065808594341888/" target="_blank" rel="noopener">Watch the demo</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="sec-head rv">
+      <code class="tag type" data-text="about"></code>
+      <div class="sec-row"><h2>My story</h2></div>
+    </div>
     <div class="story">
-      <div class="portrait rv" aria-hidden="true">
-        <span>SB</span>
-        <svg viewBox="0 0 260 120" preserveAspectRatio="none"><path d="M0 100 L40 80 L80 88 L120 60 L160 66 L200 34 L260 20" fill="none" stroke="#0f766e" stroke-width="3"/><path d="M0 100 L40 80 L80 88 L120 60 L160 66 L200 34 L260 20 L260 120 L0 120Z" fill="#0f766e" opacity=".12"/></svg>
-      </div>
+      <img class="rv" src="img/shahwaiz.jpg" alt="Shahwaiz Bilal" loading="lazy">
       <div class="rv">
-        <p>My first job with data was at <b>Muawin</b>, a B2B buy-now-pay-later lender in Lahore. As a data analyst reporting to the CEO, I worked with Excel, SQL and Power BI to show how lending and repayments were going.</p>
-        <p>In 2025 I moved to <b>Riyadh</b> and joined the finance team of a delivery company, settling and reconciling thousands of cash-on-delivery orders every day and reporting the numbers to management.</p>
-        <p>There I kept seeing the same work done by hand: the same emails, the same checks, the same questions. So I started automating it. My project <b>PayDesk</b> turned a 2–3 hour payroll email task into about a minute.</p>
-        <p>Today I'm studying for a computing degree and building projects that use both sides: <b>data analysis</b> to find the answer, and <b>automation</b> to act on it.</p>
+        <p>My first real job with data was at <b>Muawin</b>, a B2B buy-now-pay-later lender in Lahore. As a data analyst reporting to the CEO, I built the Excel, SQL and Power BI reports that showed how lending and repayments were going.</p>
+        <p>In 2025 I moved to <b>Riyadh</b> and joined the finance team of a delivery company, where I report on revenue, settlements and payroll every day.</p>
+        <p>There I kept seeing the same work done by hand: the same emails, the same checks, the same questions. So I started automating it. <a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a> turned a 2 to 3 hour payroll task into about a minute.</p>
+        <p>Today I'm finishing a computing degree and building projects that join both sides: <b>data analysis</b> to find the answer, and <b>automation</b> to act on it.</p>
+        <a class="btn btn-dark" href="#contact">Contact</a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience" class="alt">
-  <div class="wrap">
-    <span class="tag type" data-text="experience"></span>
-    <h2 class="rv">Experience &amp; education</h2>
-    <div class="rule"></div>
-    <div class="tl rv">
-      <div class="row">
-        <div class="when">Aug 2025 — Now</div>
-        <h4>Finance Executive · iMile Delivery Services, Riyadh</h4>
-        <p>COD revenue settlement and reconciliation (2,000–3,000 orders a day), cash control, payroll support and daily KPI reporting in Excel and Power BI.</p>
-        <div class="chips"><span>Reconciliation</span><span>Cash control</span><span>Reporting</span><span>Power BI</span></div>
-      </div>
-      <div class="row">
-        <div class="when">Sep 2023 — Apr 2024</div>
-        <h4>Data Analyst · Muawin (Cashew Financial Services), Lahore</h4>
-        <p>Reporting and dashboards for a B2B buy-now-pay-later lender, reporting to the CEO.</p>
-        <div class="chips"><span>Excel</span><span>SQL</span><span>Power BI</span></div>
-      </div>
+<section id="portfolio" class="surface">
+  <div class="container">
+    <div class="sec-head rv">
+      <code class="tag type" data-text="gallery"></code>
+      <div class="sec-row"><h2>Portfolio</h2></div>
     </div>
-    <div class="cols rv">
-      <div>
-        <h4>Education</h4>
-        <ul>
-          <li>Bachelor's in Computing (in progress) · Virtual University of Pakistan</li>
-          <li>Software Engineering · Lahore Garrison University, 2020–2024 (6 semesters)</li>
-        </ul>
-        <h4 style="margin-top:20px">Certificates</h4>
-        <ul>
-          <li>Data Analyst Job Simulation · Deloitte</li>
-          <li>Claude 101 · Anthropic</li>
-          <li>AI Fluency · Prism</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Tools</h4>
-        <div class="chips">
-          <span>SQL</span><span>PostgreSQL</span><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Excel</span><span>Python</span><span>pandas</span><span>n8n</span><span>Power Automate</span><span>Gemini</span><span>Telegram bots</span><span>Gmail &amp; Sheets APIs</span><span>Git &amp; GitHub</span>
-        </div>
-        <h4 style="margin-top:20px">Languages</h4>
-        <p style="margin:0">English (professional) · Urdu (native) · Arabic (basic)</p>
-      </div>
+    <p class="intro rv">Screens from my dashboards, apps and automations, so you can see the kind of work I do. Click any image to open it.</p>
+    <div class="filters rv" id="filters">
+      <button class="on" data-f="all">Show all</button>
+      <button data-f="powerbi">Power BI</button>
+      <button data-f="sql">SQL</button>
+      <button data-f="n8n">n8n</button>
+      <button data-f="ai">AI</button>
+      <button data-f="apps">Web apps</button>
     </div>
-    <div class="gh rv" id="gh">
-      <div class="small" style="margin-bottom:10px">My activity on GitHub</div>
-      <div class="scroll"><img src="https://ghchart.rshah.org/0f766e/shahwaiz000" alt="GitHub contribution chart for shahwaiz000" loading="lazy" onerror="document.getElementById('gh').style.display='none'"></div>
+    <div class="pgrid" id="pgrid">
+      <div class="ptile" data-c="powerbi"><div class="img"><img src="img/muawin-overview.jpg" alt="Muawin BI overview" title="Muawin BI · Overview" loading="lazy"></div></div>
+      <div class="ptile" data-c="powerbi sql"><div class="img"><img src="img/muawin-credit.jpg" alt="Muawin BI credit risk" title="Muawin BI · Credit risk" loading="lazy"></div></div>
+      <div class="ptile" data-c="n8n ai apps"><div class="img"><img src="img/paydesk-dashboard.jpg" alt="PayDesk dashboard" title="PayDesk · Dashboard" loading="lazy"></div></div>
+      <div class="ptile" data-c="ai"><div class="img"><img src="img/paydesk-phone.jpg" alt="PayDesk Telegram assistant" title="PayDesk · Telegram assistant" loading="lazy"></div></div>
+      <div class="ptile" data-c="sql"><div class="img"><img src="img/muawin-model.jpg" alt="Muawin BI data model" title="Muawin BI · Data model" loading="lazy" style="object-fit:contain;object-position:center"></div></div>
+      <div class="ptile" data-c="n8n"><div class="img"><img src="img/paydesk-emails.jpg" alt="PayDesk station emails" title="PayDesk · Station emails" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/codesk-overview.jpg" alt="CODesk overview" title="CODesk · Overview" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps ai"><div class="img"><img src="img/codesk-receipts.jpg" alt="CODesk receipts" title="CODesk · AI receipts" loading="lazy"></div></div>
+      <div class="ptile" data-c="n8n ai"><div class="img"><img src="img/invoice-dashboard.jpg" alt="Invoice Autopilot dashboard" title="Invoice Autopilot · Dashboard" loading="lazy"></div></div>
+      <div class="ptile" data-c="n8n"><div class="img"><img src="img/invoice-n8n.jpg" alt="Invoice Autopilot n8n workflow" title="Invoice Autopilot · n8n workflow" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/codesk-daily.jpg" alt="CODesk daily cash" title="CODesk · Daily cash" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/codesk-performance.jpg" alt="CODesk performance" title="CODesk · Performance" loading="lazy"></div></div>
+      <div class="ptile" data-c="ai"><div class="img"><img src="img/paydesk-questions.jpg" alt="PayDesk driver questions" title="PayDesk · Driver questions" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/autoflow-builder.jpg" alt="AutoFlow Studio builder" title="AutoFlow Studio · Builder" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/autoflow-overview.jpg" alt="AutoFlow Studio overview" title="AutoFlow Studio · Overview" loading="lazy"></div></div>
+      <div class="ptile" data-c="apps"><div class="img"><img src="img/autoflow-audit.jpg" alt="AutoFlow Studio audit log" title="AutoFlow Studio · Audit log" loading="lazy"></div></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap">
-    <span class="tag type" data-text="say hi"></span>
-    <h2 class="rv">Let's work together</h2>
-    <p class="sub rv">I'm open to data analyst and business automation roles in Saudi Arabia. Tell me what slows your team down.</p>
-    <div class="cta rv">
-      <a class="btn dark" href="mailto:shahwaizsulehri098@gmail.com">✉ shahwaizsulehri098@gmail.com</a>
-      <a class="btn light" href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn light" href="https://github.com/shahwaiz000" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn light" href="Shahwaiz-Bilal-CV.pdf" target="_blank" rel="noopener">Download CV ↓</a>
+<section id="latest">
+  <div class="container two">
+    <div class="rv">
+      <div class="sec-head">
+        <code class="tag type" data-text="career"></code>
+        <div class="sec-row"><h2>Experience</h2><a class="more-link" href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener">LinkedIn →</a></div>
+      </div>
+      <ul class="list">
+        <li><div class="meta">Aug 2025 – Now · Riyadh</div><div class="t">Finance Executive, iMile Delivery Services</div><div class="d">COD revenue settlement and reconciliation, cash control, payroll support and daily KPI reporting in Excel and Power BI.</div></li>
+        <li><div class="meta">Sep 2023 – Apr 2024 · Lahore</div><div class="t">Data Analyst, Muawin (Cashew Financial Services)</div><div class="d">Reporting and dashboards for a B2B buy-now-pay-later lender, reporting to the CEO.</div></li>
+        <li><div class="meta">Tools</div><div class="t">SQL · PostgreSQL · Power BI · DAX · Excel · Python · n8n · Gemini</div></li>
+      </ul>
+      <a class="btn btn-dark" href="Shahwaiz-Bilal-CV.pdf" target="_blank" rel="noopener">Download my CV</a>
     </div>
-    <p class="small">Based in Riyadh · Transferable Iqama</p>
+    <div class="rv">
+      <div class="sec-head">
+        <code class="tag type" data-text="learning"></code>
+        <div class="sec-row"><h2>Education</h2></div>
+      </div>
+      <ul class="list">
+        <li><div class="meta">In progress</div><div class="t">Bachelor's in Computing, Virtual University of Pakistan</div></li>
+        <li><div class="meta">2020 – 2024 · 6 semesters</div><div class="t">Software Engineering, Lahore Garrison University</div></li>
+        <li><div class="meta">Certificate · Deloitte</div><div class="t">Data Analyst Job Simulation</div></li>
+        <li><div class="meta">Certificates · Anthropic, Prism</div><div class="t">Claude 101 · AI Fluency</div></li>
+      </ul>
+      <a class="btn btn-dark" href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>Follow me on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="container">
+    <div class="sec-head rv">
+      <code class="tag type" data-text="open source"></code>
+      <div class="sec-row"><h2>GitHub</h2></div>
+    </div>
+    <p class="intro rv">My projects are on GitHub with their SQL, Power BI files, n8n workflows and code. Read it, run it, or reuse it.</p>
+    <div class="gh-box rv" id="ghBox">
+      <div class="cap"><b>My contributions</b> in the last year</div>
+      <img src="https://ghchart.rshah.org/3f8a79/shahwaiz000" alt="GitHub contribution chart" loading="lazy" onerror="document.getElementById('ghBox').style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="surface">
+  <div class="in rv">
+    <code class="tag type" data-text="contact"></code>
+    <h2>Let's talk</h2>
+    <p>Have a data question or a task to automate? I'd be glad to hear from you at <a href="mailto:shahwaizsulehri098@gmail.com">shahwaizsulehri098@gmail.com</a>.</p>
+    <div class="btns">
+      <a class="btn btn-muted" href="https://github.com/shahwaiz000" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-muted" href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-dark" href="mailto:shahwaizsulehri098@gmail.com">Email me</a>
+    </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© Shahwaiz Bilal · Riyadh</span>
-    <span>All project data shown is demo or simulated data.</span>
-  </div>
+  <span>Copyright © Shahwaiz Bilal 2026</span>
+  <span>Riyadh · Project data is demo or simulated</span>
 </footer>
 
 <div id="zoom" role="dialog" aria-label="Enlarged image"><img alt=""></div>
 
 <script>
 (function(){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* nav */
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
-  const links = document.getElementById('links');
-  document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  /* mobile menu */
+  var nl = document.getElementById('navLinks');
+  document.getElementById('burger').onclick = function(){ nl.classList.toggle('open'); };
+  nl.querySelectorAll('a').forEach(function(a){ a.onclick = function(){ nl.classList.remove('open'); }; });
 
-  /* hero network */
-  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
-  let W, H, pts = [], mouse = {x:-9999, y:-9999};
-  function size(){
-    const r = devicePixelRatio || 1;
+  /* particles with live sliders */
+  var cv = document.getElementById('particles'), ctx = cv.getContext('2d');
+  var sSpeed = document.getElementById('sSpeed'), sNum = document.getElementById('sNum'), sSize = document.getElementById('sSize');
+  var W = 0, H = 0, P = [], mouse = {x:-1e4, y:-1e4}, last = performance.now();
+  function make(){ var a = Math.random()*Math.PI*2; return {x:Math.random()*W, y:Math.random()*H, dx:Math.cos(a), dy:Math.sin(a), k:.45+Math.random()*.55}; }
+  function fit(){
+    var r = window.devicePixelRatio || 1;
     W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * r; cv.height = H * r; ctx.setTransform(r,0,0,r,0,0);
-    const n = Math.min(90, Math.round(W * H / 16000));
-    pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r:Math.random()*2+1}));
+    cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0);
+    P.forEach(function(p){ p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); });
   }
-  function draw(){
+  function sync(){ var n = +sNum.value; while (P.length < n) P.push(make()); P.length = n; }
+  function frame(now){
+    var dt = Math.min(48, now - last) / 16.67; last = now;
+    var sp = +sSpeed.value * .22, sz = +sSize.value, D = 150;
     ctx.clearRect(0,0,W,H);
-    for (const p of pts){
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1;
-      if (p.y < 0 || p.y > H) p.vy *= -1;
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < 120){ p.x += dx / d * .6; p.y += dy / d * .6; }
+    for (var i = 0; i < P.length; i++){
+      var p = P[i];
+      p.x += p.dx*sp*dt; p.y += p.dy*sp*dt;
+      if (p.x < 0){ p.x = 0; p.dx = -p.dx; } if (p.x > W){ p.x = W; p.dx = -p.dx; }
+      if (p.y < 0){ p.y = 0; p.dy = -p.dy; } if (p.y > H){ p.y = H; p.dy = -p.dy; }
+      var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx*mx + my*my);
+      if (md < 110 && md > 0){ var f = (110 - md)/110 * 1.6 * dt; p.x += mx/md*f; p.y += my/md*f; }
     }
-    for (let i = 0; i < pts.length; i++){
-      for (let j = i + 1; j < pts.length; j++){
-        const a = pts[i], b = pts[j], d = Math.hypot(a.x-b.x, a.y-b.y);
-        if (d < 130){ ctx.strokeStyle = 'rgba(100,116,139,' + (0.22 * (1 - d/130)) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+    ctx.lineWidth = 1;
+    for (var a = 0; a < P.length; a++){
+      for (var b = a+1; b < P.length; b++){
+        var ex = P[a].x - P[b].x, ey = P[a].y - P[b].y, d2 = ex*ex + ey*ey;
+        if (d2 < D*D){ var d = Math.sqrt(d2); ctx.strokeStyle = 'rgba(135,135,135,' + (.28*(1-d/D)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y); ctx.stroke(); }
       }
     }
-    for (const p of pts){ ctx.fillStyle = 'rgba(100,116,139,.55)'; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }
-    if (!reduce) requestAnimationFrame(draw);
+    ctx.fillStyle = 'rgba(135,135,135,.5)';
+    for (var j = 0; j < P.length; j++){ ctx.beginPath(); ctx.arc(P[j].x, P[j].y, Math.max(.6, sz*.5*P[j].k), 0, Math.PI*2); ctx.fill(); }
+    requestAnimationFrame(frame);
   }
-  size(); draw();
-  addEventListener('resize', size);
-  cv.parentElement.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mouse.x = e.clientX - b.left; mouse.y = e.clientY - b.top; });
-  cv.parentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  fit(); sync();
+  addEventListener('resize', fit);
+  sNum.addEventListener('input', sync);
+  if (reduce) sSpeed.value = 0;
+  var hero = cv.parentElement;
+  hero.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', function(){ mouse.x = mouse.y = -1e4; });
+  requestAnimationFrame(frame);
 
   /* typing tags */
-  function type(el){
+  function typeTag(el){
     if (el.dataset.done) return; el.dataset.done = 1;
-    const t = el.dataset.text; let i = 0;
-    if (reduce){ el.textContent = t; el.classList.add('done'); return; }
-    (function step(){ el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 85); else setTimeout(() => el.classList.add('done'), 1600); })();
-  }
-
-  /* counters */
-  function count(el){
-    if (el.dataset.done) return; el.dataset.done = 1;
-    const end = +el.dataset.count, suf = el.dataset.suffix || '';
-    if (reduce){ el.textContent = end + suf; return; }
-    const t0 = performance.now(), dur = 1200;
-    (function f(now){ const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+    var t = el.dataset.text, i = 0;
+    if (reduce){ el.textContent = t; return; }
+    el.classList.add('typing');
+    (function step(){ el.textContent = t.slice(0, ++i); if (i < t.length) setTimeout(step, 90 + Math.random()*60); else setTimeout(function(){ el.classList.remove('typing'); }, 900); })();
   }
 
   /* reveal on scroll */
-  const io = new IntersectionObserver(es => es.forEach(en => {
+  var io = new IntersectionObserver(function(es){ es.forEach(function(en){
     if (!en.isIntersecting) return;
-    const el = en.target;
-    if (el.classList.contains('type')) type(el);
-    else if (el.dataset.count) count(el);
-    else el.classList.add('in');
+    var el = en.target;
+    if (el.classList.contains('type')) typeTag(el); else el.classList.add('in');
     io.unobserve(el);
-  }), {threshold:.15});
-  document.querySelectorAll('.rv,.type,[data-count]').forEach(el => io.observe(el));
+  }); }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv, code.type').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.cards2 .rv, .results .rv').forEach(function(el, i){ el.style.transitionDelay = (i % 2) * .08 + 's'; });
 
-  /* active nav link */
-  const navLinks = [...links.querySelectorAll('a[href^="#"]')];
-  const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) navLinks.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-  document.querySelectorAll('section[id]').forEach(s => so.observe(s));
+  /* accordion */
+  document.querySelectorAll('.acc-item').forEach(function(it){
+    var b = it.querySelector('.acc-btn'), rm = it.querySelector('.rm');
+    b.onclick = function(){
+      var open = !it.classList.contains('open');
+      document.querySelectorAll('.acc-item.open').forEach(function(o){ o.classList.remove('open'); o.querySelector('.rm').textContent = 'Read more'; o.querySelector('.acc-btn').setAttribute('aria-expanded','false'); });
+      if (open){ it.classList.add('open'); rm.textContent = 'Close'; b.setAttribute('aria-expanded','true'); }
+    };
+  });
 
-  /* project filters */
-  const cards = document.querySelectorAll('.card');
-  document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
-    const f = b.dataset.f;
-    cards.forEach(c => c.classList.toggle('hide', f !== 'all' && !c.dataset.cat.split(' ').includes(f)));
-  }));
+  /* portfolio filters */
+  var tiles = document.querySelectorAll('.ptile');
+  document.querySelectorAll('#filters button').forEach(function(btn){
+    btn.onclick = function(){
+      document.querySelectorAll('#filters button').forEach(function(x){ x.classList.toggle('on', x === btn); });
+      var f = btn.dataset.f;
+      tiles.forEach(function(t){
+        var show = f === 'all' || t.dataset.c.split(' ').indexOf(f) > -1;
+        t.classList.toggle('hide', !show);
+        if (show){ t.classList.remove('fade'); void t.offsetWidth; t.classList.add('fade'); }
+      });
+    };
+  });
 
-  /* workflow tabs */
-  const wf = document.getElementById('wfimg');
-  document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    wf.style.opacity = 0;
-    setTimeout(() => { wf.src = 'img/' + b.dataset.wf + '.svg'; wf.onload = () => wf.style.opacity = 1; }, 180);
-  }));
-
-  /* zoom */
-  const z = document.getElementById('zoom'), zi = z.querySelector('img');
-  document.querySelectorAll('.card .img img,.duo img,.canvas img').forEach(i => i.addEventListener('click', () => { zi.src = i.src; zi.alt = i.alt; z.style.display = 'flex'; }));
-  z.addEventListener('click', () => z.style.display = 'none');
-  addEventListener('keydown', e => { if (e.key === 'Escape') z.style.display = 'none'; });
+  /* lightbox */
+  var z = document.getElementById('zoom'), zi = z.querySelector('img');
+  document.querySelectorAll('.ptile img').forEach(function(im){ im.parentElement.parentElement.onclick = function(){ zi.src = im.src; zi.alt = im.alt; z.classList.add('on'); }; });
+  z.onclick = function(){ z.classList.remove('on'); };
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') z.classList.remove('on'); });
 })();
 </script>
 </body>
