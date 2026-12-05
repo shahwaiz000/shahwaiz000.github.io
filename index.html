@@ -48,7 +48,8 @@ code.tag.typing::after{content:"|";margin-left:1px;animation:blink .8s steps(1) 
 
 /* hero */
 header.hero{position:relative;display:flex;align-items:center;justify-content:center;min-height:760px;overflow:hidden;background:#fff;padding:128px 16px 96px;text-align:center}
-#particles{position:absolute;inset:0;width:100%;height:100%}
+#particles-js{position:absolute;inset:0}
+#particles-js canvas{display:block}
 .hero-inner{position:relative;max-width:960px;margin:0 auto;pointer-events:none}
 .hero-inner a,.hero-inner button{pointer-events:auto}
 .name-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;font-size:22px;line-height:33px;letter-spacing:2px}
@@ -250,7 +251,7 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
 </nav>
 
 <header class="hero" id="top">
-  <canvas id="particles" aria-hidden="true"></canvas>
+  <div id="particles-js" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="name-row">
       <span class="l">SHAHWAIZ</span>
@@ -506,49 +507,16 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
   document.getElementById('burger').onclick = function(){ nl.classList.toggle('open'); };
   nl.querySelectorAll('a').forEach(function(a){ a.onclick = function(){ nl.classList.remove('open'); }; });
 
-  /* particles with live sliders */
-  var cv = document.getElementById('particles'), ctx = cv.getContext('2d');
-  var sSpeed = document.getElementById('sSpeed'), sNum = document.getElementById('sNum'), sSize = document.getElementById('sSize');
-  var W = 0, H = 0, P = [], mouse = {x:-1e4, y:-1e4}, last = performance.now();
-  function make(){ var a = Math.random()*Math.PI*2; return {x:Math.random()*W, y:Math.random()*H, dx:Math.cos(a), dy:Math.sin(a), k:.35+Math.random()*.65}; }
-  function fit(){
-    var r = window.devicePixelRatio || 1;
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W*r; cv.height = H*r; ctx.setTransform(r,0,0,r,0,0);
-    P.forEach(function(p){ p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); });
-  }
-  function sync(){ var n = +sNum.value; while (P.length < n) P.push(make()); P.length = n; }
-  function frame(now){
-    var dt = Math.min(48, now - last) / 16.67; last = now;
-    var sp = +sSpeed.value * .22, sz = +sSize.value, D = 150;
-    ctx.clearRect(0,0,W,H);
-    for (var i = 0; i < P.length; i++){
-      var p = P[i];
-      p.x += p.dx*sp*dt; p.y += p.dy*sp*dt;
-      if (p.x < 0){ p.x = 0; p.dx = -p.dx; } if (p.x > W){ p.x = W; p.dx = -p.dx; }
-      if (p.y < 0){ p.y = 0; p.dy = -p.dy; } if (p.y > H){ p.y = H; p.dy = -p.dy; }
-      var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx*mx + my*my);
-      if (md < 110 && md > 0){ var f = (110 - md)/110 * 1.6 * dt; p.x += mx/md*f; p.y += my/md*f; }
-    }
-    ctx.lineWidth = 1;
-    for (var a = 0; a < P.length; a++){
-      for (var b = a+1; b < P.length; b++){
-        var ex = P[a].x - P[b].x, ey = P[a].y - P[b].y, d2 = ex*ex + ey*ey;
-        if (d2 < D*D){ var d = Math.sqrt(d2); ctx.strokeStyle = 'rgba(135,135,135,' + (.17*(1-d/D)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(P[a].x,P[a].y); ctx.lineTo(P[b].x,P[b].y); ctx.stroke(); }
-      }
-    }
-    ctx.fillStyle = 'rgba(135,135,135,.5)';
-    for (var j = 0; j < P.length; j++){ ctx.beginPath(); ctx.arc(P[j].x, P[j].y, Math.max(.6, sz*.75*P[j].k), 0, Math.PI*2); ctx.fill(); }
-    requestAnimationFrame(frame);
-  }
-  fit(); sync();
-  addEventListener('resize', fit);
-  sNum.addEventListener('input', sync);
-  if (reduce) sSpeed.value = 0;
-  var hero = cv.parentElement;
-  hero.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  hero.addEventListener('pointerleave', function(){ mouse.x = mouse.y = -1e4; });
-  requestAnimationFrame(frame);
+  /* particles (particles.js, repulse on hover, push on click) */
+  var cfg = {particles:{number:{value:80,density:{enable:true,value_area:800}},color:{value:"#888888"},shape:{type:"circle"},opacity:{value:.5,random:false},size:{value:5,random:true},line_linked:{enable:true,distance:150,color:"#888888",opacity:.4,width:1},move:{enable:true,speed:reduce?0:2,direction:"none",random:false,straight:false,out_mode:"out"}},interactivity:{detect_on:"canvas",events:{onhover:{enable:true,mode:"repulse"},onclick:{enable:true,mode:"push"},resize:true},modes:{repulse:{distance:200},push:{particles_nb:4}}},retina_detect:true};
+  function startParticles(){ if (window.particlesJS) particlesJS("particles-js", cfg); }
+  var pjs = document.createElement('script');
+  pjs.src = 'https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js';
+  pjs.onload = startParticles; document.head.appendChild(pjs);
+  function pj(){ return window.pJSDom && window.pJSDom[0] && window.pJSDom[0].pJS; }
+  document.getElementById('sSpeed').addEventListener('input', function(e){ var p = pj(); if (!p) return; var v = +e.target.value; p.tmp.obj.move_speed = v; p.particles.move.speed = v * p.canvas.pxratio; });
+  document.getElementById('sSize').addEventListener('input', function(e){ var p = pj(); if (!p) return; var v = +e.target.value, k = v / p.tmp.obj.size_value; p.particles.array.forEach(function(q){ q.radius *= k; }); p.tmp.obj.size_value = v; p.particles.size.value = v * p.canvas.pxratio; });
+  document.getElementById('sNum').addEventListener('input', function(e){ var p = pj(); if (!p) return; p.particles.number.value = +e.target.value; p.fn.vendors.densityAutoParticles(); });
 
   /* typing tags */
   function typeTag(el){
