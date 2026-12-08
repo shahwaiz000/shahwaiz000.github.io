@@ -122,10 +122,14 @@ h2{font-family:var(--heading);font-weight:700;font-size:30px;line-height:36px;le
 
 /* project cards (2 col) */
 .cards2{display:grid;grid-template-columns:1fr 1fr;gap:40px 32px;margin-top:40px}
-.card2{text-decoration:none;display:flex;flex-direction:column}
+.card2{display:flex;flex-direction:column}
+.card2 .img{display:block}
+.card2 h3 a{text-decoration:none}
+.card2 h3 a:hover{text-decoration:underline}
+.clinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .card2 .img{border:1px solid var(--border);overflow:hidden;background:#fff}
 .card2 img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.card2:hover img{transform:scale(1.02)}
+.card2 .img:hover img{transform:scale(1.02)}
 .card2 h3{font-family:var(--heading);font-weight:700;font-size:20px;line-height:28px;margin-top:12px}
 .card2 p{color:var(--mfg);margin-top:2px;line-height:24px}
 
@@ -299,8 +303,8 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
           <p>Clear reports that compare this year with last year, show monthly trends, and filter by city, product or partner. Every measure is written in DAX on a star schema, so the numbers match on every page.</p>
           <span class="pill">Example of my work</span>
           <div class="example">
-            <a class="img" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><img src="img/shots/muawin-overview.jpg" alt="Muawin BI Power BI overview page" loading="lazy"></a>
-            <div><h4><a href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">Muawin BI Project</a> <span aria-hidden="true">↗</span></h4><p>A 7-page Power BI report for a B2B buy-now-pay-later lender, covering growth, collections, credit risk and finance.</p></div>
+            <a class="img" href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener"><img src="img/shots/lastmile-delivery.jpg" alt="Last-Mile Delivery Analytics delivery page" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener">Last-Mile Delivery Analytics</a> <span aria-hidden="true">↗</span></h4><p>A 5-page Power BI report for a delivery network with 50 stations: delivery speed, station performance, returns and COD cash.</p></div>
           </div>
         </div></div></div>
       </div>
@@ -322,7 +326,7 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
           <span class="pill">Example of my work</span>
           <div class="example">
             <a class="img" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><img src="img/shots/paydesk-emails.jpg" alt="PayDesk station salary emails" loading="lazy"></a>
-            <div><h4><a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a> <span aria-hidden="true">↗</span></h4><p>Sends salary emails to 50 stations in 68 seconds. Done by hand, the same job takes 2 to 3 hours.</p></div>
+            <div><h4><a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a> <span aria-hidden="true">↗</span></h4><p>Sends salary emails to 50 stations in 74 seconds. Done by hand, the same job takes 2 to 3 hours.</p></div>
           </div>
         </div></div></div>
       </div>
@@ -340,11 +344,11 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <div class="acc-item">
         <button class="acc-btn" aria-expanded="false"><span class="t"><span class="n">05</span><span class="h">AI document reading</span></span><span class="rm">Read more</span></button>
         <div class="acc-body"><div><div class="acc-in">
-          <p>AI reads invoices, card receipts and bank deposit slips. Simple rules then check VAT, totals and duplicates before anything is saved.</p>
+          <p>AI reads supplier invoices from email. Simple rules then check VAT, duplicates, the ZATCA QR code and the PO number before anything is paid.</p>
           <span class="pill">Example of my work</span>
           <div class="example">
-            <a class="img" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><img src="img/shots/codesk-receipts.jpg" alt="CODesk card machine receipts read by AI" loading="lazy"></a>
-            <div><h4><a href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener">CODesk</a> <span aria-hidden="true">↗</span></h4><p>Reads card machine receipts and matches each one to the driver's payments in the system.</p></div>
+            <a class="img" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><img src="img/shots/invoice-workflow.jpg" alt="Invoice Autopilot n8n workflow" loading="lazy"></a>
+            <div><h4><a href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener">Invoice &amp; Payment Autopilot</a> <span aria-hidden="true">↗</span></h4><p>Gemini reads each supplier PDF, 4 checks hold back problem invoices, and the right manager approves in one click.</p></div>
           </div>
         </div></div></div>
       </div>
@@ -360,9 +364,10 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
 <section id="results" class="surface">
   <div class="container">
     <div class="results">
-      <div class="rv"><p><b>50 salary emails in 68 seconds.</b> Each station gets its own file and totals. By hand, this takes 2 to 3 hours.</p><p class="src">PayDesk · n8n, Gmail</p></div>
+      <div class="rv"><p><b>2.66M shipments in one star schema.</b> 32 business questions answered in SQL, shown in a 5-page Power BI report on delivery, returns and COD cash.</p><p class="src">Last-Mile Delivery Analytics · PostgreSQL, Power BI</p></div>
+      <div class="rv"><p><b>50 salary emails in 74 seconds.</b> Each station gets its own file and totals. By hand, this takes 2 to 3 hours.</p><p class="src">PayDesk · n8n, Gmail</p></div>
       <div class="rv"><p><b>43 business questions answered in SQL.</b> Growth, collections, credit risk and finance, all from one star schema that feeds a 7-page Power BI report.</p><p class="src">Muawin BI · PostgreSQL, Power BI</p></div>
-      <div class="rv"><p><b>Every invoice checked before payment.</b> AI reads supplier invoices from email. Rules then check VAT, duplicates, the QR code and the PO number.</p><p class="src">Invoice Autopilot · n8n, Gemini</p></div>
+      
     </div>
   </div>
 </section>
@@ -373,12 +378,12 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <code class="tag type" data-text="projects"></code>
       <div class="sec-row"><h2>Selected projects</h2></div>
     </div>
-    <p class="intro rv">Each project starts with a real finance or operations problem. The full code and files are on GitHub.</p>
+    <p class="intro rv">Four projects, in the same order as my GitHub. Each one starts with a real business problem, and the full code and files are on GitHub.</p>
     <div class="cards2">
-      <a class="card2 rv" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><div class="img"><img src="img/shots/muawin-overview.jpg" alt="Muawin BI Power BI report" loading="lazy"></div><h3>Muawin BI Project</h3><p>Lending analytics for a B2B buy-now-pay-later business: a SQL pipeline, a star schema and a 7-page Power BI report. The dataset is built to match how a B2B lender works.</p></a>
-      <a class="card2 rv" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><div class="img"><img src="img/shots/paydesk-dashboard.jpg" alt="PayDesk dashboard" loading="lazy"></div><h3>PayDesk</h3><p>Driver payroll for delivery companies: station salary emails, an AI assistant that explains every deduction, and cash salaries confirmed on Telegram.</p></a>
-      <a class="card2 rv" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><div class="img"><img src="img/shots/codesk-overview.jpg" alt="CODesk overview" loading="lazy"></div><h3>CODesk</h3><p>A finance desk for cash on delivery. It matches driver cash and card payments to the system, tracks each day's cash to the bank, and reads receipts with AI.</p></a>
-      <a class="card2 rv" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><div class="img"><img src="img/shots/invoice-dashboard.jpg" alt="Invoice Autopilot dashboard" loading="lazy"></div><h3>Invoice &amp; Payment Autopilot</h3><p>Accounts payable that runs on its own. AI reads supplier invoices from email, checks them, routes approvals by amount and builds the weekly payment plan.</p></a>
+      <div class="card2 rv"><a class="img" href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener"><img src="img/shots/lastmile-overview.jpg" alt="Last-Mile Delivery Analytics Power BI overview page" loading="lazy"></a><h3><a href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener">Last-Mile Delivery Analytics</a></h3><p>2.66M shipments across 50 stations, 32 SQL business questions and a 5-page Power BI report on delivery speed, returns and COD cash.</p><div class="clinks"><a class="btn btn-dark" href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener">GitHub</a><a class="btn btn-muted" href="https://github.com/shahwaiz000/last-mile-delivery-analytics/tree/main/images" target="_blank" rel="noopener">Report pages</a></div></div>
+      <div class="card2 rv"><a class="img" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><img src="img/shots/muawin-overview.jpg" alt="Muawin BI Power BI overview page" loading="lazy"></a><h3><a href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">Muawin BI Project</a></h3><p>17,574 loans and 43 SQL business questions turned into a 7-page Power BI report on growth, repayments and credit risk.</p><div class="clinks"><a class="btn btn-dark" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener">GitHub</a><a class="btn btn-muted" href="https://github.com/shahwaiz000/muawin-bi/tree/main/images" target="_blank" rel="noopener">Report pages</a></div></div>
+      <div class="card2 rv"><a class="img" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><img src="img/shots/paydesk-dashboard.jpg" alt="PayDesk dashboard" loading="lazy"></a><h3><a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a></h3><p>Salary emails to 50 stations in 74 seconds instead of 2 to 3 hours, plus an AI assistant that explains every deduction.</p><div class="clinks"><a class="btn btn-dark" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">GitHub</a><a class="btn btn-muted" href="https://www.linkedin.com/feed/update/urn:li:activity:7528065808594341888/" target="_blank" rel="noopener">Watch video</a></div></div>
+      <div class="card2 rv"><a class="img" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><img src="img/shots/invoice-dashboard.jpg" alt="Invoice and Payment Autopilot dashboard" loading="lazy"></a><h3><a href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener">Invoice &amp; Payment Autopilot</a></h3><p>Supplier invoices go from inbox to weekly payment plan with 4 automatic checks and one-click approvals.</p><div class="clinks"><a class="btn btn-dark" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener">GitHub</a><a class="btn btn-muted" href="https://shahwaiz000.github.io/invoice-autopilot/" target="_blank" rel="noopener">Live dashboard</a></div></div>
     </div>
   </div>
 </section>
@@ -401,8 +406,8 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <img class="rv" src="img/shahwaiz.jpg" alt="Shahwaiz Bilal" loading="lazy">
       <div class="rv">
         <p>I started my career as a data analyst at <b>Muawin</b>, a B2B buy-now-pay-later lender in Lahore. I reported to the CEO and built the Excel, SQL and Power BI reports that tracked lending and repayments.</p>
-        <p>In 2025 I moved to <b>Riyadh</b> and joined the finance team at iMile Delivery Services. I handle COD revenue settlement, reconciliation and payroll, and report the numbers to management every day.</p>
-        <p>In finance I saw the same tasks done by hand every day: the same emails, the same checks, the same questions. So I started building tools to automate them. <a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a>, for example, sends salary emails to 50 stations in 68 seconds.</p>
+        <p>In 2025 I moved to <b>Riyadh</b> and joined the finance team of a last-mile delivery company. I handle COD revenue settlement, reconciliation and payroll, and report the numbers to management every day.</p>
+        <p>In finance I saw the same tasks done by hand every day: the same emails, the same checks, the same questions. So I started building tools to automate them. <a href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener">PayDesk</a>, for example, sends salary emails to 50 stations in 74 seconds.</p>
         <p>I'm now completing a Bachelor's in Computing. I want to work where <b>data analysis</b> and <b>automation</b> meet: finding the answer in the data, then building the process that acts on it.</p>
         <a class="btn btn-dark" href="#contact">Contact me</a>
       </div>
@@ -425,12 +430,12 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <button data-f="apps">Web apps</button>
     </div>
     <div class="pgrid" id="pgrid">
+      <div class="ptile" data-c="powerbi"><div class="img"><img src="img/shots/lastmile-overview.jpg" alt="Last-Mile Delivery Analytics overview page" loading="lazy"></div><div class="cap">Last-Mile · Overview</div></div>
+      <div class="ptile" data-c="powerbi"><div class="img"><img src="img/shots/lastmile-cod.jpg" alt="Last-Mile Delivery Analytics COD finance page" loading="lazy"></div><div class="cap">Last-Mile · COD finance</div></div>
       <div class="ptile" data-c="powerbi"><div class="img"><img src="img/shots/muawin-overview.jpg" alt="Muawin BI overview page" loading="lazy"></div><div class="cap">Muawin BI · Overview</div></div>
       <div class="ptile" data-c="powerbi"><div class="img"><img src="img/shots/muawin-credit.jpg" alt="Muawin BI credit risk page" loading="lazy"></div><div class="cap">Muawin BI · Credit risk</div></div>
       <div class="ptile" data-c="auto ai apps"><div class="img"><img src="img/shots/paydesk-dashboard.jpg" alt="PayDesk dashboard" loading="lazy"></div><div class="cap">PayDesk · Dashboard</div></div>
       <div class="ptile" data-c="auto apps"><div class="img"><img src="img/shots/paydesk-emails.jpg" alt="PayDesk station salary emails" loading="lazy"></div><div class="cap">PayDesk · Station emails</div></div>
-      <div class="ptile" data-c="apps"><div class="img"><img src="img/shots/codesk-overview.jpg" alt="CODesk daily overview" loading="lazy"></div><div class="cap">CODesk · Daily overview</div></div>
-      <div class="ptile" data-c="ai apps"><div class="img"><img src="img/shots/codesk-receipts.jpg" alt="CODesk card receipts read by AI" loading="lazy"></div><div class="cap">CODesk · AI receipt reading</div></div>
       <div class="ptile" data-c="auto ai"><div class="img"><img src="img/shots/invoice-dashboard.jpg" alt="Invoice Autopilot dashboard" loading="lazy"></div><div class="cap">Invoice Autopilot · Dashboard</div></div>
       <div class="ptile" data-c="auto"><div class="img"><img src="img/shots/invoice-workflow.jpg" alt="Invoice Autopilot n8n workflow" loading="lazy"></div><div class="cap">Invoice Autopilot · n8n workflow</div></div>
     </div>
@@ -445,8 +450,8 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
         <div class="sec-row"><h2>Experience</h2><a class="more-link" href="https://www.linkedin.com/in/shahwaiz-bilal" target="_blank" rel="noopener">LinkedIn →</a></div>
       </div>
       <ul class="list">
-        <li><div class="meta">Aug 2025 – Present · Riyadh</div><div class="t">Finance Executive, iMile Delivery Services</div><div class="d">COD revenue settlement and reconciliation, cash control, payroll and daily KPI reporting in Excel and Power BI.</div></li>
-        <li><div class="meta">Sep 2023 – Apr 2024 · Lahore</div><div class="t">Data Analyst, Muawin (Cashew Financial Services)</div><div class="d">Built reports and dashboards in Excel, SQL and Power BI for a B2B buy-now-pay-later lender. Reported directly to the CEO.</div></li>
+        <li><div class="meta">Aug 2025 – Present · Riyadh</div><div class="t">Data &amp; Finance Executive, last-mile delivery company</div><div class="d">Reconcile 2,000–3,000 COD orders a day, build the daily COD report and weekly Power BI KPI dashboard, and run n8n automations for payroll.</div></li>
+        <li><div class="meta">Apr 2023 – Feb 2024 · Lahore</div><div class="t">Data Analyst, Muawin (Cashew Financial Services)</div><div class="d">Built reports and dashboards in Excel, SQL and Power BI for a B2B buy-now-pay-later lender. Reported directly to the CEO.</div></li>
         <li><div class="meta">Tools</div><div class="t">SQL · PostgreSQL · Power BI · DAX · Excel · Python · n8n · Gemini</div></li>
       </ul>
       <a class="btn btn-dark" href="Shahwaiz-Bilal-CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -474,7 +479,7 @@ footer{max-width:924px;margin:0 auto;padding:32px 16px;font-size:14px;line-heigh
       <div class="sec-row"><h2>GitHub</h2></div>
     </div>
     <p class="intro rv">Every project on this page is on GitHub, with the SQL scripts, Power BI files, n8n workflows and app code.</p>
-    <div class="repos rv"><a class="repo" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/muawin-bi</div><p>SQL pipeline and 7-page Power BI report for lending analytics.</p><div class="rt">PostgreSQL · Python · Power BI</div></a><a class="repo" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/paydesk</div><p>Driver payroll with salary emails, an AI assistant and Telegram cash confirmations.</p><div class="rt">n8n · FastAPI · React</div></a><a class="repo" href="https://github.com/shahwaiz000/codesk" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/codesk</div><p>Cash-on-delivery finance desk with AI receipt reading.</p><div class="rt">Python · FastAPI · React</div></a><a class="repo" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/invoice-autopilot</div><p>AI invoice reading, checks, approvals and weekly payment plans.</p><div class="rt">n8n · Gemini · Google Sheets</div></a></div>
+    <div class="repos rv"><a class="repo" href="https://github.com/shahwaiz000/last-mile-delivery-analytics" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/last-mile-delivery-analytics</div><p>Delivery analytics pipeline and 5-page Power BI report for a 50-station network.</p><div class="rt">Python · PostgreSQL · Power BI</div></a><a class="repo" href="https://github.com/shahwaiz000/muawin-bi" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/muawin-bi</div><p>SQL pipeline and 7-page Power BI report for lending analytics.</p><div class="rt">PostgreSQL · Python · Power BI</div></a><a class="repo" href="https://github.com/shahwaiz000/paydesk" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/paydesk</div><p>Driver payroll with salary emails, an AI assistant and Telegram cash confirmations.</p><div class="rt">n8n · Gemini · Telegram</div></a><a class="repo" href="https://github.com/shahwaiz000/invoice-autopilot" target="_blank" rel="noopener"><div class="rn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.07 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>shahwaiz000/invoice-autopilot</div><p>AI invoice reading, checks, approvals and weekly payment plans.</p><div class="rt">n8n · Gemini · Google Sheets</div></a></div>
     </div>
   </div>
 </section>
